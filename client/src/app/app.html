@@ -1,0 +1,121 @@
+<div class="page">
+  <header class="mast">
+    <h1>Запись в учебные секции</h1>
+    <p class="lead">Можно записаться, если в кружке ещё есть места.</p>
+  </header>
+
+  @if (loadError()) {
+    <p class="banner banner-error" role="alert">{{ loadError() }}</p>
+  }
+
+  @if (stats(); as summary) {
+    <section class="stats" aria-label="Сводка">
+      <article>
+        <span>Кружков</span>
+        <strong>{{ summary.totalClubs }}</strong>
+      </article>
+      <article>
+        <span>Участников</span>
+        <strong>{{ summary.totalParticipants }}</strong>
+      </article>
+      <article>
+        <span>Свободных мест</span>
+        <strong>{{ summary.availableSeats }}</strong>
+      </article>
+    </section>
+  }
+
+  <section class="layout">
+    <form class="panel" (ngSubmit)="addClub()">
+      <h2>Новый кружок</h2>
+      <label>
+        Название
+        <input name="name" [(ngModel)]="name" autocomplete="off" />
+      </label>
+      <label>
+        Преподаватель
+        <input name="teacher" [(ngModel)]="teacher" autocomplete="off" />
+      </label>
+      <label>
+        Количество мест
+        <input name="capacity" type="number" min="1" step="1" [(ngModel)]="capacity" />
+      </label>
+      @if (formError()) {
+        <p class="banner banner-error" role="alert">{{ formError() }}</p>
+      }
+      <button type="submit" [disabled]="saving()">
+        {{ saving() ? 'Сохранение…' : 'Добавить кружок' }}
+      </button>
+    </form>
+
+    <section class="catalog">
+      <div class="catalog-head">
+        <h2>Кружки</h2>
+        <form class="filter" (ngSubmit)="reload()">
+          <input
+            name="teacherQuery"
+            [(ngModel)]="teacherQuery"
+            placeholder="Фамилия"
+            aria-label="Фильтр по преподавателю"
+          />
+          <button type="submit">Найти</button>
+          <button type="button" class="ghost" (click)="clearFilter()">Все</button>
+        </form>
+    </div>
+
+      @if (notice()) {
+        <p class="banner banner-ok" role="status">{{ notice() }}</p>
+      }
+      @if (actionError()) {
+        <p class="banner banner-error" role="alert">{{ actionError() }}</p>
+      }
+
+      @if (loading()) {
+        <p class="muted">Загрузка списка…</p>
+      } @else if (!loadError() && clubs().length === 0) {
+        <p class="muted">Кружки не найдены.</p>
+      } @else {
+        <ul class="cards">
+          @for (club of clubs(); track club.id) {
+            <li class="card" [class.card-full]="isFull(club)">
+              <div class="card-top">
+                <h3>{{ club.name }}</h3>
+                @if (isFull(club)) {
+                  <span class="badge">Мест нет</span>
+                } @else {
+                  <span class="badge badge-open">Есть места</span>
+        }
+      </div>
+              <p class="teacher">{{ club.teacher }}</p>
+              <p class="counts">
+                Участники: <strong>{{ club.enrolled }}</strong>
+                из <strong>{{ club.capacity }}</strong>
+                <span class="free">свободно {{ seatsLeft(club) }}</span>
+              </p>
+              <div class="meter" aria-hidden="true">
+                <span [style.width.%]="fillPercent(club)"></span>
+              </div>
+              <div class="actions">
+                <button
+                  type="button"
+                  (click)="join(club)"
+                  [disabled]="isFull(club) || pendingId() === club.id"
+                >
+                  Записаться
+                </button>
+                <button
+                  type="button"
+                  class="ghost"
+                  (click)="leave(club)"
+                  [disabled]="club.enrolled === 0 || pendingId() === club.id"
+                >
+                  Отменить запись
+                </button>
+      </div>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </section>
+  </div>

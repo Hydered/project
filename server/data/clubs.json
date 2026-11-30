@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "name": "Робототехника",
+    "teacher": "Кузнецов Сергей",
+    "capacity": 12,
+    "enrolled": 7
+  },
+  {
+    "id": 2,
+    "name": "Шахматы",
+    "teacher": "Лебедева Марина",
+    "capacity": 10,
+    "enrolled": 10
+  },
+  {
+    "id": 3,
+    "name": "Английский язык",
+    "teacher": "Ким Ольга",
+    "capacity": 8,
+    "enrolled": 5
+  },
+  {
+    "id": 4,
+    "name": "Рисование",
+    "teacher": "Григорьева Анна",
+    "capacity": 15,
+    "enrolled": 6
+  },
+  {
+    "id": 5,
+    "name": "Театральный кружок",
+    "teacher": "Морозова Елена",
+    "capacity": 16,
+    "enrolled": 9
+  },
+  {
+    "id": 6,
+    "name": "Программирование",
+    "teacher": "Кузнецов Сергей",
+    "capacity": 12,
+    "enrolled": 11
+  },
+  {
+    "id": 7,
+    "name": "Баскетбол",
+    "teacher": "Орлов Дмитрий",
+    "capacity": 14,
+    "enrolled": 8
+  },
+  {
+    "id": 8,
+    "name": "Биология",
+    "teacher": "Фролов Алексей",
+    "capacity": 10,
+    "enrolled": 3
+  },
+  {
+    "id": 9,
+    "name": "Гитара",
+    "teacher": "Морозова Елена",
+    "capacity": 6,
+    "enrolled": 2
+  }
+]
